@@ -1,0 +1,12 @@
+{
+  "name": "sre-demo-app",
+  "version": "1.0.0",
+  "description": "SRE Fundamentals course demo app - exposes endpoints with configurable latency and error injection",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

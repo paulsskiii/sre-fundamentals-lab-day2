@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sre-demo-app
+  labels:
+    app: sre-demo-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: sre-demo-app
+  template:
+    metadata:
+      labels:
+        app: sre-demo-app
+    spec:
+      containers:
+        - name: sre-demo-app
+          image: sre-demo-app:1.0
+          # Built directly into Minikube's Docker daemon in Code-Along 1.4
+          # (eval $(minikube docker-env)); there is no registry to pull from.
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: LATENCY_MS
+              value: "0"
+            - name: ERROR_RATE
+              value: "0"
+            - name: ERROR_CODE
+              value: "500"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 3000
+            initialDelaySeconds: 5
+            periodSeconds: 10
