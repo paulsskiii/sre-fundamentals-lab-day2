@@ -1,0 +1,13 @@
+groups:
+  - name: sre-demo-app-alerts
+    rules:
+      - alert: HighErrorRate
+        expr: >
+          (rate(http_requests_total{status=~"5.."}[5m])
+          / rate(http_requests_total[5m])) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High 5xx error rate on SRE Demo App"
+          description: "Error rate has exceeded 5% for more than 5 minutes. Check recent deploys and /api/error traffic."
